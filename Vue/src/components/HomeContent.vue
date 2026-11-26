@@ -8,7 +8,7 @@ import type {
   AppointmentUpdatingEvent,
   AppointmentFormOpeningEvent,
 } from 'devextreme/ui/scheduler_types';
-import type { Holiday, DinnerTime, SchedulerView, CellData } from '../types';
+import type { AppointmentData, Holiday, DinnerTime, SchedulerView, CellData } from '../types';
 import { appointments } from '../data';
 
 const views: SchedulerView[] = [
@@ -110,8 +110,9 @@ function onAppointmentAdding(e: AppointmentAddingEvent): void {
 }
 
 function onAppointmentUpdating(e: AppointmentUpdatingEvent): void {
-  const startDate = new Date(e.newData.startDate);
-  const endDate = new Date(e.newData.endDate);
+  const newData = e.newData as AppointmentData;
+  const startDate = new Date(newData.startDate);
+  const endDate = new Date(newData.endDate);
 
   if (!isValidAppointmentDate(startDate, endDate)) {
     e.cancel = true;

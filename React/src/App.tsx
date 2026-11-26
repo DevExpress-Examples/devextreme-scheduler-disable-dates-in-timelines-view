@@ -6,6 +6,7 @@ import notify from 'devextreme/ui/notify';
 import type { SchedulerTypes } from 'devextreme-react/scheduler';
 import type dxForm from 'devextreme/ui/form';
 import type {
+  AppointmentData,
   Holiday,
   DinnerTime,
   DataCellProps,
@@ -109,8 +110,9 @@ function App(): JSX.Element {
   }, [isValidAppointmentDate, notifyDisableDate]);
 
   const onAppointmentUpdating = useCallback((e: SchedulerTypes.AppointmentUpdatingEvent): void => {
-    const startDate = new Date(e.newData.startDate);
-    const endDate = new Date(e.newData.endDate);
+    const newData = e.newData as AppointmentData;
+    const startDate = new Date(newData.startDate);
+    const endDate = new Date(newData.endDate);
 
     if (!isValidAppointmentDate(startDate, endDate)) {
       e.cancel = true;

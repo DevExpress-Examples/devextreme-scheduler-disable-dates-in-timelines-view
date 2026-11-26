@@ -98,8 +98,9 @@ export class AppComponent {
   }
 
   onAppointmentUpdating(e: DxSchedulerTypes.AppointmentUpdatingEvent): void {
-    const startDate = new Date(e.newData.startDate);
-    const endDate = new Date(e.newData.endDate);
+    const newData = e.newData as AppointmentData;
+    const startDate = new Date(newData.startDate);
+    const endDate = new Date(newData.endDate);
 
     if (!this.isValidAppointmentDate(startDate, endDate)) {
       e.cancel = true;
