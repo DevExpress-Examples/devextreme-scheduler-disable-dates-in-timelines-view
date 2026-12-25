@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import { DxScheduler } from 'devextreme-vue/scheduler';
 import notify from 'devextreme/ui/notify';
 import type dxForm from 'devextreme/ui/form';
