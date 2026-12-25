@@ -1,8 +1,10 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { Component } from '@angular/core';
 import notify from 'devextreme/ui/notify';
-import { DxSchedulerTypes } from 'devextreme-angular/ui/scheduler';
-import dxForm from 'devextreme/ui/form';
-import {
+import { DxSchedulerModule } from 'devextreme-angular';
+import type { DxSchedulerTypes } from 'devextreme-angular/ui/scheduler';
+import type dxForm from 'devextreme/ui/form';
+import type {
   AppointmentData,
   Holiday,
   DinnerTime,
@@ -15,8 +17,7 @@ import { appointments } from './app.data';
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  imports: [DxSchedulerModule, NgClass],
 })
 export class AppComponent {
   dataSource: AppointmentData[] = appointments;

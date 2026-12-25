@@ -17,7 +17,7 @@
       *dxTemplate="let dataCell of 'dataCellTemplate'"
       [ngClass]="{
         dinner: isDinner(dataCell.startDate, dataCell.endDate),
-        holiday: isHoliday(dataCell.startDate, dataCell.endDate)
+        holiday: isHoliday(dataCell.startDate, dataCell.endDate),
       }"
     >
       {{ getCellText(dataCell) }}
