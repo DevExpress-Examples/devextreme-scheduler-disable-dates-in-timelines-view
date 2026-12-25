@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import './App.css';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import Scheduler from 'devextreme-react/scheduler';
 import notify from 'devextreme/ui/notify';
 import type { SchedulerTypes } from 'devextreme-react/scheduler';
