@@ -12,7 +12,7 @@ dotnet restore
 dotnet build
 ```
 
-Run (HTTPS on 5001, HTTP on 5000 by default):
+Run (HTTPS on 1943, HTTP on 1944 by default):
 ```sh
 dotnet run
 ```
